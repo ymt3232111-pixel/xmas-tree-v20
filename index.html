@@ -113,7 +113,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-guide div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;border:1px solid rgba(139,38,57,.16);border-radius:8px;background:rgba(255,255,255,.48)}
 .letter-guide b{font-size:27px;line-height:1.2}
 .letter-guide span{font:700 12px/1.5 'Quicksand',sans-serif;color:#60483e}
-.letter-start{padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
+.letter-start{margin-top:12px;padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
 .letter-start span{padding-left:8px;color:#ffe6a8}
 .letter-foot{margin:11px 0 0}
 #startBox{display:none}
@@ -138,6 +138,11 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .personal-card-inner{position:relative;min-height:410px;display:flex;flex-direction:column;align-items:center;padding:44px 28px 26px;border:1px solid rgba(157,100,47,.35);border-radius:9px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.82),transparent 58%),linear-gradient(150deg,#fffaf0,#f0e3cb);text-align:center;overflow:hidden}
 .personal-card-inner::before,.personal-card-inner::after{content:"✦";position:absolute;color:rgba(157,100,47,.32);font-size:20px}
 .personal-card-inner::before{top:18px;left:20px}.personal-card-inner::after{right:20px;bottom:18px}
+.personal-card-reopen[hidden]{display:none}
+.personal-card-reopen{position:fixed;z-index:110;top:calc(env(safe-area-inset-top,0px) + 120px);right:max(5vw,16px,env(safe-area-inset-right,0px));width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:rgba(255,255,255,.08);color:#ffe6a8;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:background .2s,border-color .2s,transform .2s}
+.personal-card-reopen:hover{background:rgba(255,207,107,.16);border-color:rgba(255,207,107,.7);transform:translateY(-1px)}
+.personal-card-reopen svg{width:19px;height:19px;display:block}
+.personal-card-reopen:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .personal-card-close{position:absolute;z-index:2;top:18px;right:18px;width:38px;height:38px;border:1px solid rgba(139,38,57,.22);border-radius:50%;background:rgba(255,255,255,.7);color:#7d1b2e;font:26px/1 Georgia,serif;cursor:pointer}
 .personal-card-close:focus-visible,.personal-card-again:focus-visible{outline:3px solid #b58a55;outline-offset:3px}
 .personal-card-spark{color:#b58a55;font:25px Georgia,serif;text-shadow:0 0 14px rgba(232,189,98,.5)}
@@ -191,7 +196,7 @@ window.XMAS_PERSONALIZATION = Object.freeze({ recipientName: "Richard", greeting
 
 <div class="personal-card-backdrop" id="personalCardBackdrop" hidden>
   <section class="personal-card" id="personalCard" role="dialog" aria-modal="true" aria-labelledby="personalCardTitle" aria-describedby="personalCardMessage">
-    <button class="personal-card-close" id="personalCardClose" type="button" aria-label="Close card and build the tree again">×</button>
+    <button class="personal-card-close" id="personalCardClose" type="button" aria-label="Close Christmas card">×</button>
     <div class="personal-card-inner">
       <span class="personal-card-spark" aria-hidden="true">✦</span>
       <p class="personal-card-kicker">A little Christmas wish</p>
@@ -199,10 +204,14 @@ window.XMAS_PERSONALIZATION = Object.freeze({ recipientName: "Richard", greeting
       <div class="personal-card-rule" aria-hidden="true"><i>✦</i></div>
       <p class="personal-card-message" id="personalCardMessage"></p>
       <div class="personal-card-signoff" aria-hidden="true">❄ &nbsp; ✧ &nbsp; ❄</div>
-      <button class="personal-card-again" id="personalCardAgain" type="button">Close &amp; build the tree again</button>
+      <button class="personal-card-again" id="personalCardAgain" type="button">Build the tree again</button>
     </div>
   </section>
 </div>
+
+<button class="personal-card-reopen" id="personalCardReopen" type="button" aria-label="Reopen Christmas card" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+</button>
 
 <canvas id="c" aria-label="Particle Christmas tree"></canvas>
 <div class="top">
@@ -304,7 +313,7 @@ const hint=document.getElementById('hint');
 function trigger(i){const now=performance.now()/1000;if(started[i]!==null)return;
  if(i>0&&(started[i-1]===null||now-started[i-1]<DUR[i-1]))return;   // 上一段還沒長完
  started[i]=now;bursts.push({t:now,i});if(i===4)window.xmasMusic?.swell()}
-function resetTree(){started.fill(null);bursts.length=0;wasFinished=false;document.body.classList.remove('celebration')}
+function resetTree(){started.fill(null);bursts.length=0;wasFinished=false;document.body.classList.remove('celebration');window.dispatchEvent(new Event('xmas:tree-reset'))}
 const bursts=[];   // 每段開始時的閃光爆發
 const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#fff0c2','#e7edf7','#ffe6a8','#dce5f2','#fff8df'];
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
@@ -939,15 +948,19 @@ function loop(){const now=performance.now();
  const cardMessage=document.getElementById('personalCardMessage');
  const cardClose=document.getElementById('personalCardClose');
  const cardAgain=document.getElementById('personalCardAgain');
- const closeCard=()=>{if(!cardBackdrop||cardBackdrop.hidden)return;cardBackdrop.classList.remove('visible');setTimeout(()=>{cardBackdrop.hidden=true;document.getElementById('play')?.click();document.getElementById('st0')?.focus()},450)};
+ const reopenCard=document.getElementById('personalCardReopen');
+ const openCard=()=>{if(!cardBackdrop||!reopenCard)return;reopenCard.hidden=true;cardBackdrop.hidden=false;requestAnimationFrame(()=>cardBackdrop.classList.add('visible'));cardClose?.focus()};
+ const closeCard=(rebuild=false)=>{if(!cardBackdrop||cardBackdrop.hidden)return;cardBackdrop.classList.remove('visible');setTimeout(()=>{cardBackdrop.hidden=true;if(rebuild){reopenCard.hidden=true;document.getElementById('play')?.click();document.getElementById('st0')?.focus()}else{reopenCard.hidden=false;reopenCard.focus()}},450)};
  const cardTitle=document.getElementById('personalCardTitle');
  if(cardTitle&&personalization.greeting)cardTitle.textContent=personalization.greeting;
  if(cardMessage)cardMessage.textContent=personalization.endCardMessage||'';
- window.addEventListener('xmas:tree-complete',()=>{if(!cardBackdrop)return;cardBackdrop.hidden=false;requestAnimationFrame(()=>cardBackdrop.classList.add('visible'));cardClose?.focus()});
- cardClose?.addEventListener('click',closeCard);
- cardAgain?.addEventListener('click',closeCard);
- cardBackdrop?.addEventListener('click',event=>{if(event.target===cardBackdrop)closeCard()});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&cardBackdrop&&!cardBackdrop.hidden)closeCard()});
+ window.addEventListener('xmas:tree-complete',()=>{if(!cardBackdrop)return;reopenCard.hidden=true;cardBackdrop.hidden=false;requestAnimationFrame(()=>cardBackdrop.classList.add('visible'));cardClose?.focus()});
+ window.addEventListener('xmas:tree-reset',()=>{if(reopenCard)reopenCard.hidden=true;if(cardBackdrop){cardBackdrop.classList.remove('visible');cardBackdrop.hidden=true}});
+ reopenCard?.addEventListener('click',openCard);
+ cardClose?.addEventListener('click',()=>closeCard(false));
+ cardAgain?.addEventListener('click',()=>closeCard(true));
+ cardBackdrop?.addEventListener('click',event=>{if(event.target===cardBackdrop)closeCard(false)});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&cardBackdrop&&!cardBackdrop.hidden)closeCard(false)});
  if(!intro||!envelope||!content||!enter)return;
  let opened=false,entered=false;
  envelope.addEventListener('click',()=>{
