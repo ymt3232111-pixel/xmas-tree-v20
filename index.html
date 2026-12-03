@@ -129,7 +129,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 
 /* V20 personalised end card */
 /* The recipient name sits on the envelope face beneath the wax seal. */
-.letter-recipient{position:absolute;z-index:5;left:0;right:0;bottom:19%;color:#fff0d0;font:500 12px/1.2 Quicksand,sans-serif;letter-spacing:.12em;text-shadow:0 1px 4px rgba(40,5,14,.8);pointer-events:none}
+.letter-recipient{position:absolute;z-index:5;left:0;right:0;bottom:17%;color:#fff0d0;font:400 clamp(20px,5vw,27px)/1 'Great Vibes',cursive;letter-spacing:0;text-shadow:0 1px 4px rgba(40,5,14,.8);pointer-events:none}
 .personal-card-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(3,6,25,.72);backdrop-filter:blur(8px);opacity:0;transition:opacity .45s ease}
 .personal-card-backdrop[hidden]{display:none}
 .personal-card-backdrop.visible{opacity:1}
@@ -892,10 +892,15 @@ let recognizer,lastTime=-1,lastInfer=0;
 // 揮手判斷（第一步修正後的版本）
 const trail=[];let waveUntil=0;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function handIsOpen(h){const palm=dist(h[0],h[9]);return [8,12,16,20].filter(i=>dist(h[0],h[i])>palm*1.5).length>=3}
-function isWaving(h,now){trail.push({x:h[9].x,t:now,open:handIsOpen(h)});while(trail.length&&now-trail[0].t>1500)trail.shift();
- if(trail.filter(p=>p.open).length/trail.length<.6)return false;let turns=0,dir=0,anchor=trail[0].x;
- for(const p of trail){const d=p.x-anchor;if(Math.abs(d)>.04){const nd=Math.sign(d);if(dir!==0&&nd!==dir)turns++;dir=nd;anchor=p.x}}return turns>=2}
+function handIsOpen(h){const palm=dist(h[0],h[9]);return [8,12,16,20].filter(i=>dist(h[0],h[i])>palm*1.35).length>=3}
+function isWaving(h,now){
+ if(!handIsOpen(h)){trail.length=0;return false}
+ trail.push({x:h[9].x,t:now});while(trail.length&&now-trail[0].t>1100)trail.shift();
+ if(trail.length<5)return false;
+ const palmWidth=dist(h[5],h[17]);let turns=0,dir=0,anchor=trail[0].x,minX=anchor,maxX=anchor;
+ for(const p of trail){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);const d=p.x-anchor;if(Math.abs(d)>palmWidth*.16){const nextDir=Math.sign(d);if(dir!==0&&nextDir!==dir)turns++;dir=nextDir;anchor=p.x}}
+ return turns>=1&&(maxX-minX)>=palmWidth*.6
+}
 
 // 同一個手勢要連續維持 0.4 秒才送出，避免手在換姿勢途中被誤判
 let holdName=null,holdSince=0;
@@ -925,7 +930,7 @@ function loop(){const now=performance.now();
    if(isWaving(h,now))waveUntil=now+1500;
    const name=now<waveUntil?'Wave':r.gestures[0]?.[0]?.categoryName;
    seen.textContent=ZH[name]||'';
-   const ok=name==='Wave'?name:steady(name,now);
+   const ok=steady(name,now);
    if(ok&&window.treeGesture)window.treeGesture(ok);
   }else{trail.length=0;holdName=null;seen.textContent='No hand in view'}}
  requestAnimationFrame(loop)}
