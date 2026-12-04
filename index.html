@@ -153,7 +153,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .personal-card-rule::after{transform:scaleX(-1)}
 .personal-card-rule i{font-style:normal}
 .personal-card-message{width:100%;min-height:130px;margin:0;color:#634b42;font:500 16px/1.8 Quicksand,sans-serif;white-space:pre-wrap}
-.personal-card-signoff{margin:10px 0 22px;color:#b58a55;font-size:15px;letter-spacing:.18em}.personal-card-signoff span{display:block;margin-top:5px;color:#8b2639;font:400 28px/1 'Great Vibes',cursive;letter-spacing:0}.personal-card-signoff span{display:block;margin-top:5px;color:#8b2639;font:400 28px/1 'Great Vibes',cursive;letter-spacing:0}
+.personal-card-signoff{margin:10px 0 22px;color:#b58a55;font-size:15px;letter-spacing:.18em}
 .personal-card-again{margin-top:auto;padding:12px 22px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 13px Quicksand,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
 @media(max-width:600px){.personal-card-backdrop{padding:14px}.personal-card{width:min(420px,96vw);padding:7px}.personal-card-inner{min-height:390px;padding:42px 20px 22px}.personal-card-message{min-height:120px;font-size:14px}.personal-card-close{top:12px;right:12px}}
 </style>
@@ -862,7 +862,7 @@ function bow(style,x,y,s,colr){
   dot(BURST_C[B.i],X,Y,180*u*(.4+e),.5*(1-l));
   for(const q of burstP){const d=e*q.v*95*u;dot(q.s>1?'#ffffff':BURST_C[B.i],X+Math.cos(q.a)*d,Y+Math.sin(q.a)*d*.8,7*u*q.s,(1-l)*.9)}}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event(''));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
+ const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event('xmas:tree-complete'));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
  const cur=P.findIndex(v=>v<1);STAGES.forEach((s,i)=>{const b=document.getElementById('st'+i);b.classList.toggle('on',(cur<0?i===5:i===cur&&P[i]>0));b.classList.toggle('done',P[i]>=1&&!(cur<0&&i===5))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
@@ -963,7 +963,7 @@ function loop(){const now=performance.now();
  const cardTitle=document.getElementById('personalCardTitle');
  if(cardTitle&&personalization.greeting)cardTitle.textContent=personalization.greeting;
  if(cardMessage)cardMessage.textContent=personalization.endCardMessage||'';
- window.addEventListener('',()=>{if(!cardBackdrop)return;reopenCard.hidden=true;cardBackdrop.hidden=false;requestAnimationFrame(()=>cardBackdrop.classList.add('visible'));cardClose?.focus()});
+ window.addEventListener('xmas:tree-complete',()=>{setTimeout(()=>{if(!cardBackdrop||!document.body.classList.contains('celebration'))return;reopenCard.hidden=true;cardBackdrop.hidden=false;requestAnimationFrame(()=>cardBackdrop.classList.add('visible'));cardClose?.focus()},1500)});
  window.addEventListener('xmas:tree-reset',()=>{if(reopenCard)reopenCard.hidden=true;if(cardBackdrop){cardBackdrop.classList.remove('visible');cardBackdrop.hidden=true}});
  reopenCard?.addEventListener('click',openCard);
  cardClose?.addEventListener('click',()=>closeCard(false));
