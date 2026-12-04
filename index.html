@@ -7,7 +7,7 @@
 <meta name="description" content="Make hand gestures in front of your camera to grow a sparkling Christmas tree, with Silent Night playing.">
 <meta property="og:title" content="Happy Christmas 🎄">
 <meta property="og:description" content="Build a sparkling Christmas tree with your hands. Wish you all the best!">
-<meta name="theme-color" content="#060a1c">
+<meta name="theme-color" content="#09251a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -15,10 +15,10 @@
 /* VOICE occasion, hushed and glittering
    IDEA a winter night where the tree is assembled from light, stage by stage, like the real gesture app
    PICTURE full-screen slowly turning 3D particle tree: trunk, needles, light string, baubles, star, snow
-   COLOUR midnight #060a1c ground, needle greens, warm gold light, berry red accent
+   COLOUR forest green ground, classic Christmas red and green, warm gold accents
    TYPE Noto Sans TC 900 title + Noto Sans TC text
    LAYOUT canvas fills screen; title quiet top-left; stage chips across the bottom (wrap to 3+3 on phone) */
-:root{color-scheme:dark;--bg:#060a1c;--ink:#f4efe2;--soft:#b9bdd6;--gold:#ffcf6b;--chip:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16)}
+:root{color-scheme:dark;--bg:#09251a;--ink:#fff8e9;--soft:#c5d7c9;--gold:#efc95e;--chip:rgba(34,105,63,.26);--edge:rgba(239,201,94,.24)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,"Noto Sans TC",system-ui,sans-serif;overflow:hidden}
@@ -43,7 +43,7 @@ body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top 
 .chip.play{color:#101522;background:linear-gradient(135deg,#ffe6a8,#f5c96b);border-color:#ffe6a8;font-weight:700;text-shadow:none;box-shadow:0 2px 12px rgba(255,207,107,.18)}
 .note{position:fixed;right:max(5vw,16px);top:calc(env(safe-area-inset-top,0px) + 26px);font-size:13px;color:var(--soft);pointer-events:none}
 @media(max-width:600px){.note{display:none}.chip{padding:6px 11px;font-size:14px}.top p{font-size:14px}.bar{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}.bar::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;white-space:nowrap}.ampersand{font-size:14px}}
-.cam{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 18px);width:200px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#0b1236}
+.cam{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 18px);width:200px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#123b27}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
 .cam video{object-fit:cover;opacity:.45}
 #seen{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 172px);width:200px;text-align:center;font-size:13px;color:var(--soft)}
@@ -58,7 +58,7 @@ body.camera-visible .cam,body.camera-visible #seen{display:block}
 @media(max-width:600px){.cam{width:112px;top:calc(env(safe-area-inset-top,0px) + 116px)}#seen{width:112px;top:calc(env(safe-area-inset-top,0px) + 203px)}.camera-toggle{top:calc(env(safe-area-inset-top,0px) + 68px)}}
   .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#ffe6a8;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
-.start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
+.start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(28,94,55,.5),rgba(3,15,9,.96));transition:opacity .9s ease}
 .start.gone{opacity:0;pointer-events:none}
 .start .big{font-family:'Great Vibes',cursive;font-size:clamp(56px,10vw,112px);line-height:1;color:#ffe6a8;text-shadow:0 0 16px rgba(255,207,107,.6),0 0 40px rgba(255,180,90,.3)}
 .start .sub{font-size:18px;color:var(--soft);max-width:28em}
@@ -73,7 +73,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 @media(max-width:600px){#hint{max-width:calc(100vw - 140px)!important}h1{font-size:44px}.wish{font-size:24px}.cam{width:96px;top:calc(env(safe-area-inset-top,0px) + 172px)}#seen{width:96px;top:calc(env(safe-area-inset-top,0px) + 246px)}#hint{font-size:17px!important}}
 
 /* V19 public edition: an unsigned Christmas letter opens before the original experience. */
-.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(31,42,91,.72),rgba(3,6,25,.98));transition:opacity .9s ease,visibility .9s ease}
+.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(30,94,54,.46),rgba(3,15,9,.98));transition:opacity .9s ease,visibility .9s ease}
 .letter-intro::before,.letter-intro::after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4d4;box-shadow:0 0 12px 3px rgba(255,230,168,.55);animation:letterTwinkle 3s ease-in-out infinite alternate}
 .letter-intro::before{top:18%;left:19%}.letter-intro::after{right:17%;bottom:21%;animation-delay:1.2s}
 @keyframes letterTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
@@ -161,7 +161,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 <body class="intro">
 <script>
 // V20 recipient-specific copy lives here so future editions only need new values.
-window.XMAS_PERSONALIZATION = Object.freeze({ recipientName: "Richard", greeting: "Happy Christmas", endCardMessage: "" });
+window.XMAS_PERSONALIZATION = Object.freeze({ recipientName: "Richard", greeting: "Happy Christmas", endCardMessage: "Hi Richard,\nHappy Christmas!!!\nWishing you a peaceful and joyful Christmas.\nHope Santa brings you something good this year😊\nTake care💖\nVivi" });
 </script>
 
 <div class="letter-intro" id="letterIntro">
@@ -255,13 +255,13 @@ const flake=(()=>{const s=document.createElement('canvas');s.width=s.height=48;c
 const trunk=[],leaves=[],lights=[],orns=[],gifts=[],star=[],snow=[],dust=[];
 for(let i=0;i<420;i++){const y=R()*.2,a=R()*TAU,r=(.072-y*.12)*Math.sqrt(R());trunk.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,c:R()<.75?'#b8743a':'#ffcf8a',s:.6+R()*.6})}
 // tiered branches: 7 stacked skirts, each flaring out with a drooping edge
-const TIERS=11,greens=['#f8fbff','#cbd5e4','#ffffff','#9eacc2','#e9edf5'];
+const TIERS=11,greens=['#0e512e','#176b3a','#238347','#2b8c4c','#3b9955'];
 const tierR=i=>.51*(1-i/TIERS)+.045; // bottom tier widest
 const tierTop=i=>.14+(i+1)*.82/TIERS+.055, tierBot=i=>.14+i*.82/TIERS-.025;
 function surfR(y){let m=0;for(let i=0;i<TIERS;i++){const t=tierTop(i),b=tierBot(i);if(y<=t&&y>=b){const f=(t-y)/(t-b);m=Math.max(m,tierR(i)*Math.pow(f,.85))}}return m}
 const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,0);
 for(let i=0;i<10500;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
- leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#eaf5ff':(h>.72?['#ffffff','#f4f9ff','#dceeff'][(R()*3)|0]:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff'][(R()*4)|0]:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
+ leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#f2cf63':(h>.72?['#2c8d4c','#38a858','#64bb74'][(R()*3)|0]:h>.38?['#1c783f','#238548','#2b914f','#37a05a'][(R()*4)|0]:['#0d512e','#135f36','#176b3c','#1c7542'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
 // A second, finer layer adds density without altering the random sequence
 // used by gifts, ornaments or the other interactive stages.
 const extraLeafCount=window.matchMedia('(max-width: 600px)').matches?3200:3300;
@@ -272,15 +272,15 @@ for(let i=0;i<extraLeafCount;i++){
  let y=t-(t-b)*f,r=tierR(tier)*Math.pow(f,.85);
  r*=edge?(.94+LR()*.08):(.7+.3*Math.sqrt(LR()));if(edge)y-=LR()*.014;
  const a=LR()*TAU,h=(y-.13)/.86;
- const palette=h>.72?['#ffffff','#f4f9ff','#dceeff']:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff']:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'];
+ const palette=h>.72?['#2c8d4c','#38a858','#64bb74']:h>.38?['#1c783f','#238548','#2b914f','#37a05a']:['#0d512e','#135f36','#176b3c','#1c7542'];
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(LR()-.5)*2.4,sy:LR()*1.4-.2,sz:(LR()-.5)*2.4,d:h*.55+LR()*.3,c:palette[(LR()*palette.length)|0],s:.34+LR()*.34,e:edge,micro:true});
 }
-const warm=['#ffffff','#d9edff','#a9d4ff','#f3f8ff'];
+const warm=['#fff6d8','#efc95e','#f6dc8b','#dca638'];
 for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*4.0;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
-const oc=['#ffffff','#d9edff','#a9d4ff','#f3f8ff','#8db9ed'];
+const oc=['#b9273b','#e2ac31','#1b7a43','#f5d576','#d53b45'];
 for(let i=0;i<56;i++){const tier=(R()*TIERS)|0;const y=tierBot(tier)+.012+R()*.02;const r=tierR(tier)*.93;const a=R()*TAU;orns.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,d:R()*.6,c:oc[i%oc.length],s:1.7+R()*1.2})}
 // gifts: solid boxes, irregular sizes and turns; [x,z,w,d,h,turn,colour,ribbon,y0,delay]
-const GIFTS=[[-.33,.0,.16,.14,.12,.38,'#e8edf5','#e8bd62',0,.05],[-.26,-.16,.12,.11,.09,-.18,'#fff4dc','#e8bd62',0,.2],[-.1,-.3,.1,.09,.06,.3,'#dce5f2','#fffaf0',0,.35],[.04,-.33,.15,.1,.07,.1,'#e8bd62','#e8edf5',0,.3],[.2,-.28,.09,.1,.13,-.5,'#aebbd0','#e8bd62',0,.42],[.31,-.14,.15,.14,.16,-.42,'#dce5f2','#fffaf0',0,.12],[-.18,-.05,.11,.1,.14,.55,'#fffaf0','#e8edf5',0,.5],[.12,-.12,.12,.12,.1,-.1,'#c7d2e2','#e8bd62',0,.15],[-.27,.16,.11,.12,.09,-.6,'#e8bd62','#fff4dc',0,.28],[-.02,-.42,.07,.07,.05,.8,'#e8edf5','#e8bd62',0,.55],[-.22,-.38,.12,.1,.08,.25,'#c7d2e2','#e8edf5',0,.33],[-.03,-.17,.13,.11,.11,-.3,'#aebbd0','#fffaf0',0,.18],[.12,-.46,.09,.08,.06,-.2,'#fff4dc','#fffaf0',0,.48]];
+const GIFTS=[[-.33,.0,.16,.14,.12,.38,'#176b3a','#efc95e',0,.05],[-.26,-.16,.12,.11,.09,-.18,'#bd2938','#efc95e',0,.2],[-.1,-.3,.1,.09,.06,.3,'#1b7a43','#f5d576',0,.35],[.04,-.33,.15,.1,.07,.1,'#efc95e','#176b3a',0,.3],[.2,-.28,.09,.1,.13,-.5,'#bd2938','#efc95e',0,.42],[.31,-.14,.15,.14,.16,-.42,'#1b7a43','#f5d576',0,.12],[-.18,-.05,.11,.1,.14,.55,'#f5d576','#176b3a',0,.5],[.12,-.12,.12,.12,.1,-.1,'#1b7a43','#efc95e',0,.15],[-.27,.16,.11,.12,.09,-.6,'#efc95e','#bd2938',0,.28],[-.02,-.42,.07,.07,.05,.8,'#176b3a','#efc95e',0,.55],[-.22,-.38,.12,.1,.08,.25,'#1b7a43','#176b3a',0,.33],[-.03,-.17,.13,.11,.11,-.3,'#bd2938','#f5d576',0,.18],[.12,-.46,.09,.08,.06,-.2,'#bd2938','#f5d576',0,.48]];
 // Precompute gift draw order once: their depth never changes during the animation.
 const GIFT_DRAW_ORDER=(()=>{
  const ca=Math.cos(.5),sa=Math.sin(.5),parents=new Map([[1,0],[13,6]]);
@@ -296,10 +296,10 @@ const GIFT_DRAW_ORDER=(()=>{
  return ordered;
 })();
 // stockings hang on the front edges of the tiers
-const SOCKS=[[-.95,1,.5,'#e8edf5'],[.85,2,.2,'#e8edf5'],[-.8,3,.65,'#fff4dc'],[.7,4,.35,'#e8edf5'],[-.45,5,.8,'#fff4dc']];
+const SOCKS=[[-.95,1,.5,'#bd2938'],[.85,2,.2,'#1b7a43'],[-.8,3,.65,'#efc95e'],[.7,4,.35,'#bd2938'],[-.45,5,.8,'#efc95e']];
 // star: particles along a 5-point outline and inside, in screen space
-for(let i=0;i<2200;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.72;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.58?'#ffffff':R()<.9?'#cfe7ff':'#e9f4ff',s:inner?.6:.8+R()*.5})}
-for(let i=0;i<110;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#dceeff',s:.55+R()*.55});
+for(let i=0;i<2200;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.72;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.58?'#fff8e9':R()<.9?'#efc95e':'#f7dfa0',s:inner?.6:.8+R()*.5})}
+for(let i=0;i<110;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#f2d36e',s:.55+R()*.55});
 for(let i=0;i<110;i++)snow.push({x:R(),y:R(),v:.018+R()*.03,s:.4+R()*.8,w:R()*6.28,rot:R()*6.28,vr:(R()-.5)*.8});
 for(let i=0;i<70;i++)dust.push({x:R(),y:R(),s:.3+R()*.6,ph:R()*6.28});
 
@@ -315,7 +315,7 @@ function trigger(i){const now=performance.now()/1000;if(started[i]!==null)return
  started[i]=now;bursts.push({t:now,i});if(i===4)window.xmasMusic?.swell()}
 function resetTree(){started.fill(null);bursts.length=0;wasFinished=false;document.body.classList.remove('celebration');window.dispatchEvent(new Event('xmas:tree-reset'))}
 const bursts=[];   // 每段開始時的閃光爆發
-const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#fff0c2','#e7edf7','#ffe6a8','#dce5f2','#fff8df'];
+const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#efc95e','#238548','#f2cf63','#bd2938','#fff3d1'];
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
 const quality=2; // Keep full visual quality; optimise repeated work instead of removing detail
 window.treeGesture=name=>{const i={Closed_Fist:0,Open_Palm:1,Pointing_Up:2,Victory:3,Wave:4}[name];if(i!==undefined)trigger(i)};
@@ -340,7 +340,7 @@ function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.st
 function progress(now){return started.map((s,i)=>s===null?0:Math.min(1,(now-s)/DUR[i]))}
 let W,H,dpr,bgGradient,foliageCache,foliageReady=false,giftCache,giftsReady=false;
 const desktopCanvasBudget=matchMedia('(pointer:fine) and (min-width: 900px)').matches;
-function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
+function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#04150d');bgGradient.addColorStop(.7,'#0b2d1b');bgGradient.addColorStop(1,'#16402a');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
