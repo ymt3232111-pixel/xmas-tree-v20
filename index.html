@@ -58,7 +58,7 @@ body.camera-visible .cam,body.camera-visible #seen{display:block}
 @media(max-width:600px){.cam{width:112px;top:calc(env(safe-area-inset-top,0px) + 116px)}#seen{width:112px;top:calc(env(safe-area-inset-top,0px) + 203px)}.camera-toggle{top:calc(env(safe-area-inset-top,0px) + 68px)}}
   .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#ffe6a8;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
-.start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
+.start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(14,76,73,.7),rgba(3,6,26,.96));transition:opacity .9s ease}
 .start.gone{opacity:0;pointer-events:none}
 .start .big{font-family:'Great Vibes',cursive;font-size:clamp(56px,10vw,112px);line-height:1;color:#ffe6a8;text-shadow:0 0 16px rgba(255,207,107,.6),0 0 40px rgba(255,180,90,.3)}
 .start .sub{font-size:18px;color:var(--soft);max-width:28em}
@@ -73,7 +73,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 @media(max-width:600px){#hint{max-width:calc(100vw - 140px)!important}h1{font-size:44px}.wish{font-size:24px}.cam{width:96px;top:calc(env(safe-area-inset-top,0px) + 172px)}#seen{width:96px;top:calc(env(safe-area-inset-top,0px) + 246px)}#hint{font-size:17px!important}}
 
 /* V19 public edition: an unsigned Christmas letter opens before the original experience. */
-.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(31,42,91,.72),rgba(3,6,25,.98));transition:opacity .9s ease,visibility .9s ease}
+.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(13,76,78,.58),rgba(3,6,25,.98));transition:opacity .9s ease,visibility .9s ease}
 .letter-intro::before,.letter-intro::after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4d4;box-shadow:0 0 12px 3px rgba(255,230,168,.55);animation:letterTwinkle 3s ease-in-out infinite alternate}
 .letter-intro::before{top:18%;left:19%}.letter-intro::after{right:17%;bottom:21%;animation-delay:1.2s}
 @keyframes letterTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
@@ -340,7 +340,7 @@ function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.st
 function progress(now){return started.map((s,i)=>s===null?0:Math.min(1,(now-s)/DUR[i]))}
 let W,H,dpr,bgGradient,foliageCache,foliageReady=false,giftCache,giftsReady=false;
 const desktopCanvasBudget=matchMedia('(pointer:fine) and (min-width: 900px)').matches;
-function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
+function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#061329');bgGradient.addColorStop(.18,'#0a2940');bgGradient.addColorStop(.36,'#0d4850');bgGradient.addColorStop(.52,'#13584e');bgGradient.addColorStop(.67,'#104551');bgGradient.addColorStop(.83,'#10334a');bgGradient.addColorStop(1,'#07162c');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -532,8 +532,8 @@ function sock(X,Y,sz,col,sw,fl=1,kind=0){
 
  // 不透明、厚實的紅色絨布襪身
  const body=cx.createLinearGradient(-5,1,10,21);
- body.addColorStop(0,'#ffffff');body.addColorStop(.28,'#dce4ef');
- body.addColorStop(.68,'#b7c3d4');body.addColorStop(1,'#7f8da4');
+ body.addColorStop(0,shade(col,1.35));body.addColorStop(.28,shade(col,1.08));
+ body.addColorStop(.68,shade(col,.82));body.addColorStop(1,shade(col,.58));
  cx.fillStyle=body;cx.globalAlpha=1;cx.shadowColor='rgba(0,0,0,.2)';cx.shadowBlur=1.4;cx.shadowOffsetY=.7;
  cx.fill(SOCKP);cx.shadowBlur=0;cx.shadowOffsetY=0;
 
