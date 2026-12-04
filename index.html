@@ -923,8 +923,8 @@ startBtn.addEventListener('click',async()=>{
   await video.play();canvas.width=video.videoWidth;canvas.height=video.videoHeight;
   document.body.classList.add('camera-visible');
   document.getElementById('cameraToggle')?.setAttribute('aria-pressed','true'); // Show preview without crossing script scopes.
-  startBox.classList.add('gone');document.body.classList.remove('intro');setTimeout(()=>startBox.remove(),1000);requestAnimationFrame(loop);
- }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='Something went wrong: '+err.message+' · tap to retry'}
+  startBox.classList.add('gone');document.body.classList.remove('intro');window.dispatchEvent(new Event('xmas:camera-ready'));setTimeout(()=>startBox.remove(),1000);requestAnimationFrame(loop);
+ }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='Something went wrong: '+err.message+' · tap to retry';window.dispatchEvent(new CustomEvent('xmas:camera-error',{detail:err.message}))}
 });
 
 const handDrawing=new DrawingUtils(ctx);
@@ -983,12 +983,17 @@ function loop(){const now=performance.now();
  });
  enter.addEventListener('click',()=>{
   if(entered)return;entered=true;
+  enter.disabled=true;enter.textContent='Loading your tree…';
+  // Keep the letter visible while the model and camera are starting.
+  startBtn?.click();
+ });
+ window.addEventListener('xmas:camera-ready',()=>{
+  if(!entered)return;
   intro.classList.add('dismissed');
-  window.setTimeout(()=>{
-   intro.remove();
-   // Reuse the original camera/gesture startup so the tree experience remains unchanged.
-   startBtn?.click();
-  },650);
+  window.setTimeout(()=>intro.remove(),650);
+ });
+ window.addEventListener('xmas:camera-error',event=>{
+  entered=false;enter.disabled=false;enter.textContent='Camera unavailable · tap to retry';
  });
 })();
 </script>
