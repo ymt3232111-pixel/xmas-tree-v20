@@ -340,13 +340,13 @@ function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.st
 function progress(now){return started.map((s,i)=>s===null?0:Math.min(1,(now-s)/DUR[i]))}
 let W,H,dpr,bgGradient,foliageCache,foliageReady=false,giftCache,giftsReady=false;
 const desktopCanvasBudget=matchMedia('(pointer:fine) and (min-width: 900px)').matches;
-function size(){dpr=Math.min(desktopCanvasBudget?1.25:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
+function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const SOCKP=new Path2D('M-4.6 1 L4.6 1 Q5 1 5 2 L5 10.5 Q5.2 13 8 13.4 Q12.2 14 12 17.6 Q11.8 21.4 7.4 21.4 L-.6 21.4 Q-5.4 21.4 -5.4 16.6 L-5.4 2 Q-5.4 1 -4.6 1 Z');   // 胖胖圓圓的襪子
 const CUFF=new Path2D('M-5.6 -1.6 h11.2 a2.4 2.4 0 0 1 0 4.8 h-11.2 a2.4 2.4 0 0 1 0 -4.8 Z');
-const desktopRenderInterval=desktopCanvasBudget?1000/30:0;let lastDesktopFrame=0;
+const desktopRenderInterval=desktopCanvasBudget?1000/24:0;let lastDesktopFrame=0;
 function frame(ms){
  if(desktopRenderInterval&&ms-lastDesktopFrame<desktopRenderInterval){requestAnimationFrame(frame);return}
  lastDesktopFrame=ms;
