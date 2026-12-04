@@ -509,32 +509,56 @@ function frame(ms){
 function shade(hex,m){const n=parseInt(hex.slice(1),16);const ch=[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(m>1?v+(255-v)*(m-1):v*m))));return `rgb(${ch})`}
 function drawTynesideLights(now,reveal){
  if(reveal<=0)return;
- cx.save();cx.globalCompositeOperation='lighter';
- const pulse=reduce?1:.92+.08*Math.sin(now*1.8);
- const light=(x,y,color,r,a=1)=>{cx.globalAlpha=reveal*.82*pulse*a;cx.shadowColor=color;cx.shadowBlur=r*2;cx.fillStyle=color;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()};
- // Fine points trace the arch, deck and suspension cables of the Millennium Bridge.
- const bx=W*.17,by=H*.54,span=Math.min(W*.19,220),rad=Math.max(.9,Math.min(W/520,1.8));
- for(let i=0;i<=28;i++){
-  const t=i/28,x=bx+(t-.5)*span,y=by-25*Math.sin(Math.PI*t);
-  light(x,y,'#b7efff',rad,.96);
-  if(i%1===0)light(x,by+5,'#e7faff',rad*.82,.88);
+ cx.save();
+ const pulse=reduce?1:.94+.06*Math.sin(now*1.7);
+ const dot=(x,y,color,r,a=1,glow=0)=>{cx.globalAlpha=reveal*.9*pulse*a;cx.shadowColor=color;cx.shadowBlur=glow;cx.fillStyle=color;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()};
+ // Gateshead Millennium Bridge: a high inclined arch, shallow deck and fine hangers.
+ cx.globalCompositeOperation='lighter';
+ const bx=W*.17,deckY=H*.55,span=Math.min(W*.22,280),archH=Math.min(H*.105,76),br=Math.max(.85,Math.min(W/720,1.55));
+ const bridgePoint=(t,offset=0)=>[bx+(t-.5)*span,deckY-archH*4*t*(1-t)+offset];
+ for(let i=0;i<=42;i++){
+  const t=i/42,[x,y]=bridgePoint(t);
+  dot(x,y,'#c9f3ff',br,.98,2.2);
+  const [dx,dy]=bridgePoint(t,7+4*4*t*(1-t));
+  dot(dx,dy,'#e8fbff',br*.84,.9,1.6);
  }
- for(let i=3;i<=25;i+=3){
-  const t=i/28,x=bx+(t-.5)*span,top=by-25*Math.sin(Math.PI*t);
-  for(let j=1;j<=3;j++)light(x,top+(by+5-top)*j/4,'#8fe5ff',rad*.68,.72);
+ for(let i=2;i<=40;i+=2){
+  const t=i/42,[x,y]=bridgePoint(t),[dx,dy]=bridgePoint(t,7+4*4*t*(1-t));
+  const steps=Math.max(2,Math.ceil((dy-y)/4));
+  for(let j=1;j<steps;j++){const q=j/steps;dot(x+(dx-x)*q,y+(dy-y)*q,'#9ee8ff',br*.62,.78,1.2)}
  }
- for(const t of [.04,.96]){
-  const x=bx+(t-.5)*span;
-  for(let j=1;j<=4;j++)light(x,by+5+j*3,'#a8eaff',rad*.66,.64);
+ // Footings and a few brighter joints give the bridge its recognizable sweep.
+ for(const t of [0,.08,.92,1]){
+  const [x,y]=bridgePoint(t,7+4*4*t*(1-t));
+  for(let j=1;j<=4;j++)dot(x, y+j*3,'#bdefff',br*.72,.75,1.4);
  }
- // A delicate gold dotted frame encloses a clear, pale M.
- const mx=W*.83,my=by-4,side=Math.min(W*.115,82),step=side/9,px=step*.2;
- const mRows=['10001','11011','10101','10001','10001'];
- for(let row=0;row<9;row++)for(let col=0;col<9;col++){
-  const x=mx-side/2+(col+.5)*step,y=my-side/2+(row+.5)*step;
-  if(row===0||row===8||col===0||col===8)light(x,y,'#f2c84b',px,.95);
-  const mr=row-2,mc=col-2;
-  if(mr>=0&&mr<5&&mc>=0&&mc<5&&mRows[mr][mc]==='1')light(x,y,'#fff7d9',px*1.25,1);
+ // Tyne and Wear Metro sign: yellow M panel over a black METRO name strip.
+ const sx=W*.83,sy=deckY-2,sw=Math.min(W*.135,102),sh=sw,grid=15,step=sw/(grid-1),goldR=Math.max(.75,Math.min(step*.22,1.65));
+ cx.globalCompositeOperation='lighter';
+ for(let row=0;row<grid;row++)for(let col=0;col<grid;col++){
+  const x=sx-sw/2+col*step,y=sy-sh/2+row*step;
+  dot(x,y,'#ffca36',goldR,.96,1.7);
+ }
+ const mRows=['11111111111','11100000111','11100000111','11110110111','11110110111','11101101111','11100100111','11100000111','11100000111','11100000111','11111111111'];
+ const mStep=sw/10,mR=Math.max(1.3,mStep*.34);
+ cx.globalCompositeOperation='source-over';cx.shadowBlur=0;
+ for(let row=0;row<mRows.length;row++)for(let col=0;col<mRows[row].length;col++)if(mRows[row][col]==='1'){
+  const x=sx-sw/2+col*mStep,y=sy-sh/2+row*mStep;
+  dot(x,y,'#07111b',mR,.97,0);
+ }
+ const bandH=sw*.25,bandY=sy+sh/2+bandH*.53,bandW=sw,bandCols=21,bandRows=5,bxStep=bandW/(bandCols-1),byStep=bandH/(bandRows-1),blackR=Math.max(.7,Math.min(bxStep*.45,1.5));
+ for(let row=0;row<bandRows;row++)for(let col=0;col<bandCols;col++)dot(sx-bandW/2+col*bxStep,bandY-bandH/2+row*byStep,'#05090f',blackR,.96,0);
+ const letters=[
+  ['101','111','111','101','101'], // M
+  ['111','100','110','100','111'], // E
+  ['111','010','010','010','010'], // T
+  ['110','101','110','101','101'], // R
+  ['111','101','101','101','111']  // O
+ ];
+ const textStep=bandW/20,textY=bandY-bandH*.34,textR=Math.max(.65,Math.min(textStep*.28,1.3));
+ for(let k=0;k<letters.length;k++)for(let row=0;row<5;row++)for(let col=0;col<3;col++)if(letters[k][row][col]==='1'){
+  const x=sx-bandW/2+(k*4+col+.5)*textStep,y=textY+row*bandH*.17;
+  cx.globalCompositeOperation='lighter';dot(x,y,'#fffdf4',textR,1,1.1);
  }
  cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
 }
