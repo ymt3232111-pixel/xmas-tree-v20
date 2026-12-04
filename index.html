@@ -507,61 +507,6 @@ function frame(ms){
  }
 
 function shade(hex,m){const n=parseInt(hex.slice(1),16);const ch=[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(m>1?v+(255-v)*(m-1):v*m))));return `rgb(${ch})`}
-function drawTynesideLights(now,reveal){
- if(reveal<=0)return;
- cx.save();
- const pulse=reduce?1:.94+.06*Math.sin(now*1.7);
- const dot=(x,y,color,r,a=1,glow=0)=>{cx.globalAlpha=reveal*.92*pulse*a;cx.shadowColor=color;cx.shadowBlur=glow;cx.fillStyle=color;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()};
- // A diagonal deck, high arch and fine vertical hangers echo the Gateshead Millennium Bridge.
- cx.globalCompositeOperation='lighter';
- const bx=W*.17,deckY=H*.55,span=Math.min(W*.22,280),archH=Math.min(H*.105,76),br=Math.max(.85,Math.min(W/720,1.55));
- const deckAt=t=>deckY+(.5-t)*26+5*4*t*(1-t);
- const bridgePoint=(t,offset=0)=>[bx+(t-.5)*span,deckAt(t)-archH*4*t*(1-t)+offset];
- for(let i=0;i<=44;i++){
-  const t=i/44,[x,y]=bridgePoint(t);
-  dot(x,y,'#d9f5ff',br,.98,2.1);
-  const [dx,dy]=bridgePoint(t,7+4*4*t*(1-t));
-  dot(dx,dy,'#f2fbff',br*.82,.92,1.5);
- }
- for(let i=2;i<=42;i+=2){
-  const t=i/44,[x,y]=bridgePoint(t),[dx,dy]=bridgePoint(t,7+4*4*t*(1-t));
-  const steps=Math.max(2,Math.ceil((dy-y)/4));
-  for(let j=1;j<steps;j++){const q=j/steps;dot(x+(dx-x)*q,y+(dy-y)*q,'#abe8ff',br*.7,.85,1.1)}
- }
- for(const t of [0,.07,.93,1]){
-  const [x,y]=bridgePoint(t,7+4*4*t*(1-t));
-  for(let j=1;j<=4;j++)dot(x,y+j*3,'#d6f4ff',br*.75,.8,1.2);
- }
- // Yellow M tile with a black serif M and a black METRO strip, all assembled from light points.
- const sx=W*.83,sy=deckY-2,sw=Math.min(W*.135,102),sh=sw,grid=15,step=sw/(grid-1),goldR=Math.max(.7,Math.min(step*.15,1.15));
- cx.globalCompositeOperation='lighter';
- for(let row=0;row<grid;row++)for(let col=0;col<grid;col++){
-  const x=sx-sw/2+col*step,y=sy-sh/2+row*step;
-  dot(x,y,'#ffca36',goldR,.94,1.5);
- }
- const mRows=['11100000111','11100000111','11010001011','11001010011','11000100011','11000100011','11000000011','11000000011','11000000011','11000000011','11100000111'];
- const mStep=sw/10,mR=Math.max(1.5,mStep*.46);
- cx.globalCompositeOperation='source-over';cx.shadowBlur=0;
- for(let row=0;row<mRows.length;row++)for(let col=0;col<mRows[row].length;col++)if(mRows[row][col]==='1'){
-  const x=sx-sw/2+col*mStep,y=sy-sh/2+row*mStep;
-  dot(x,y,'#08111b',mR,.99,0);
- }
- const bandH=sw*.25,bandY=sy+sh/2+bandH*.53,bandW=sw,bandCols=21,bandRows=5,bxStep=bandW/(bandCols-1),byStep=bandH/(bandRows-1),blackR=Math.max(.7,Math.min(bxStep*.45,1.5));
- for(let row=0;row<bandRows;row++)for(let col=0;col<bandCols;col++)dot(sx-bandW/2+col*bxStep,bandY-bandH/2+row*byStep,'#05090f',blackR,.97,0);
- const letters=[
-  ['101','111','111','101','101'],
-  ['111','100','110','100','111'],
-  ['111','010','010','010','010'],
-  ['110','101','110','101','101'],
-  ['111','101','101','101','111']
- ];
- const textStep=bandW/20,textY=bandY-bandH*.34,textR=Math.max(.65,Math.min(textStep*.28,1.3));
- for(let k=0;k<letters.length;k++)for(let row=0;row<5;row++)for(let col=0;col<3;col++)if(letters[k][row][col]==='1'){
-  const x=sx-bandW/2+(k*4+col+.5)*textStep,y=textY+row*bandH*.17;
-  cx.globalCompositeOperation='lighter';dot(x,y,'#fffdf4',textR,1,1.1);
- }
- cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-}
 function star5(x,y,r){cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath()}
 function goodie(kind){// 襪口探出來的小東西：拐杖糖、棒棒糖、松枝莓果
  cx.lineCap='round';
@@ -917,7 +862,6 @@ function bow(style,x,y,s,colr){
   dot(BURST_C[B.i],X,Y,180*u*(.4+e),.5*(1-l));
   for(const q of burstP){const d=e*q.v*95*u;dot(q.s>1?'#ffffff':BURST_C[B.i],X+Math.cos(q.a)*d,Y+Math.sin(q.a)*d*.8,7*u*q.s,(1-l)*.9)}}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- drawTynesideLights(now,ease(P[4]));
  const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event('xmas:tree-complete'));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
  const cur=P.findIndex(v=>v<1);STAGES.forEach((s,i)=>{const b=document.getElementById('st'+i);b.classList.toggle('on',(cur<0?i===5:i===cur&&P[i]>0));b.classList.toggle('done',P[i]>=1&&!(cur<0&&i===5))});
  requestAnimationFrame(frame)}
