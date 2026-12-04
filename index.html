@@ -510,26 +510,26 @@ function shade(hex,m){const n=parseInt(hex.slice(1),16);const ch=[n>>16,n>>8&255
 function drawTynesideLights(now,reveal){
  if(reveal<=0)return;
  cx.save();cx.globalCompositeOperation='lighter';
- const pulse=reduce?1:.78+.22*Math.sin(now*2.2);
- const light=(x,y,color,r,a=1)=>{cx.globalAlpha=reveal*.68*pulse*a;cx.shadowColor=color;cx.shadowBlur=r*3;cx.fillStyle=color;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()};
- // Dotted arch, roadway and suspension links inspired by the Gateshead Millennium Bridge.
- const bx=W*.15,by=H*.49,span=Math.min(W*.24,180),rad=Math.max(1.05,Math.min(W/270,2.1));
- for(let i=0;i<=18;i++){
-  const t=i/18,x=bx+(t-.5)*span,y=by-22*Math.sin(Math.PI*t);
-  light(x,y,'#9deeff',rad,.8);light(x,by+4,'#d6f8ff',rad*.82,.72);
+ const pulse=reduce?1:.9+.1*Math.sin(now*2);
+ const light=(x,y,color,r,a=1)=>{cx.globalAlpha=reveal*.9*pulse*a;cx.shadowColor=color;cx.shadowBlur=r*2.5;cx.fillStyle=color;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()};
+ // A clearly visible dotted silhouette of the Gateshead Millennium Bridge.
+ const bx=W*.17,by=H*.54,span=Math.min(W*.25,300),rad=Math.max(2,Math.min(W/260,4));
+ for(let i=0;i<=20;i++){
+  const t=i/20,x=bx+(t-.5)*span,y=by-34*Math.sin(Math.PI*t);
+  light(x,y,'#a9efff',rad,.96);light(x,by+6,'#e5fbff',rad*.9,.88);
  }
- for(let i=2;i<=16;i+=2){
-  const t=i/18,x=bx+(t-.5)*span,top=by-22*Math.sin(Math.PI*t);
-  for(let j=1;j<=3;j++)light(x,top+(by+4-top)*j/4,'#91eaff',rad*.68,.55);
+ for(let i=2;i<=18;i+=2){
+  const t=i/20,x=bx+(t-.5)*span,top=by-34*Math.sin(Math.PI*t);
+  for(let j=1;j<=3;j++)light(x,top+(by+6-top)*j/4,'#8de8ff',rad*.78,.82);
  }
- light(bx,by+4,'#ffffff',rad*1.65,.9);
- // A small dotted yellow Metro tile with a bright M at its centre.
- const mx=W*.85,my=by-7,side=Math.min(W*.15,68),step=side/7,px=step*.19;
+ light(bx,by+6,'#ffffff',rad*1.65,1);
+ // A larger dotted Metro tile, with a bright M at its centre.
+ const mx=W*.83,my=by-4,side=Math.min(W*.15,112),step=side/7,px=step*.3;
  const mRows=['1000001','1100011','1010101','1000001','1000001','1000001','1000001'];
  for(let row=0;row<7;row++)for(let col=0;col<7;col++){
   const x=mx-side/2+(col+.5)*step,y=my-side/2+(row+.5)*step;
-  light(x,y,'#f2c84b',px,.62);
-  if(mRows[row][col]==='1')light(x,y,'#fff6d4',px*1.08,.95);
+  light(x,y,'#f2c84b',px,.9);
+  if(mRows[row][col]==='1')light(x,y,'#fff9df',px*1.12,1);
  }
  cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
 }
