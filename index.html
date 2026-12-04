@@ -7,7 +7,7 @@
 <meta name="description" content="Make hand gestures in front of your camera to grow a sparkling Christmas tree, with Silent Night playing.">
 <meta property="og:title" content="Happy Christmas 🎄">
 <meta property="og:description" content="Build a sparkling Christmas tree with your hands. Wish you all the best!">
-<meta name="theme-color" content="#09251a">
+<meta name="theme-color" content="#060a1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
    COLOUR forest green ground, classic Christmas red and green, warm gold accents
    TYPE Noto Sans TC 900 title + Noto Sans TC text
    LAYOUT canvas fills screen; title quiet top-left; stage chips across the bottom (wrap to 3+3 on phone) */
-:root{color-scheme:dark;--bg:#09251a;--ink:#fff8e9;--soft:#c5d7c9;--gold:#efc95e;--chip:rgba(34,105,63,.26);--edge:rgba(239,201,94,.24)}
+:root{color-scheme:dark;--bg:#060a1c;--ink:#f4efe2;--soft:#b9bdd6;--gold:#efc95e;--chip:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,"Noto Sans TC",system-ui,sans-serif;overflow:hidden}
@@ -43,7 +43,7 @@ body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top 
 .chip.play{color:#101522;background:linear-gradient(135deg,#ffe6a8,#f5c96b);border-color:#ffe6a8;font-weight:700;text-shadow:none;box-shadow:0 2px 12px rgba(255,207,107,.18)}
 .note{position:fixed;right:max(5vw,16px);top:calc(env(safe-area-inset-top,0px) + 26px);font-size:13px;color:var(--soft);pointer-events:none}
 @media(max-width:600px){.note{display:none}.chip{padding:6px 11px;font-size:14px}.top p{font-size:14px}.bar{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}.bar::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;white-space:nowrap}.ampersand{font-size:14px}}
-.cam{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 18px);width:200px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#123b27}
+.cam{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 18px);width:200px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#0b1236}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
 .cam video{object-fit:cover;opacity:.45}
 #seen{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 172px);width:200px;text-align:center;font-size:13px;color:var(--soft)}
@@ -58,7 +58,7 @@ body.camera-visible .cam,body.camera-visible #seen{display:block}
 @media(max-width:600px){.cam{width:112px;top:calc(env(safe-area-inset-top,0px) + 116px)}#seen{width:112px;top:calc(env(safe-area-inset-top,0px) + 203px)}.camera-toggle{top:calc(env(safe-area-inset-top,0px) + 68px)}}
   .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#ffe6a8;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
-.start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(28,94,55,.5),rgba(3,15,9,.96));transition:opacity .9s ease}
+.start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
 .start.gone{opacity:0;pointer-events:none}
 .start .big{font-family:'Great Vibes',cursive;font-size:clamp(56px,10vw,112px);line-height:1;color:#ffe6a8;text-shadow:0 0 16px rgba(255,207,107,.6),0 0 40px rgba(255,180,90,.3)}
 .start .sub{font-size:18px;color:var(--soft);max-width:28em}
@@ -73,7 +73,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 @media(max-width:600px){#hint{max-width:calc(100vw - 140px)!important}h1{font-size:44px}.wish{font-size:24px}.cam{width:96px;top:calc(env(safe-area-inset-top,0px) + 172px)}#seen{width:96px;top:calc(env(safe-area-inset-top,0px) + 246px)}#hint{font-size:17px!important}}
 
 /* V19 public edition: an unsigned Christmas letter opens before the original experience. */
-.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(30,94,54,.46),rgba(3,15,9,.98));transition:opacity .9s ease,visibility .9s ease}
+.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(31,42,91,.72),rgba(3,6,25,.98));transition:opacity .9s ease,visibility .9s ease}
 .letter-intro::before,.letter-intro::after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4d4;box-shadow:0 0 12px 3px rgba(255,230,168,.55);animation:letterTwinkle 3s ease-in-out infinite alternate}
 .letter-intro::before{top:18%;left:19%}.letter-intro::after{right:17%;bottom:21%;animation-delay:1.2s}
 @keyframes letterTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
@@ -102,7 +102,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .letter-intro.show-letter .letter-envelope,.letter-intro.show-letter .letter-hint{display:none}
 .letter-content{display:none;width:100%;max-height:min(84vh,820px);overflow:auto;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid rgba(242,205,130,.72);border-radius:10px;background:linear-gradient(145deg,#fff9ed,#eadcc4);color:#492331;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(22px) scale(.97)}
 .letter-intro.show-letter .letter-content{display:block;animation:letterCardIn .75s cubic-bezier(.2,.75,.2,1) forwards}
-@keyframes letterCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes letterCardIn{from{opacity:.35;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .letter-content .letter-kicker{margin:0 0 8px;color:#9a744d;font-size:10px}
 .letter-content h2{margin:0;color:#8b2639;font:400 clamp(42px,8vw,62px)/1.05 'Great Vibes',cursive}
 .letter-greeting{max-width:34em;margin:14px auto 18px;font:600 16px/1.8 'Quicksand',sans-serif;color:#634b42}
@@ -152,7 +152,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 .personal-card-rule::before,.personal-card-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b58a55)}
 .personal-card-rule::after{transform:scaleX(-1)}
 .personal-card-rule i{font-style:normal}
-.personal-card-message{width:100%;min-height:130px;margin:0;color:#634b42;font:500 16px/1.8 Quicksand,sans-serif;white-space:pre-wrap}
+.personal-card-message{width:100%;min-height:130px;margin:0;color:#634b42;font:500 16px/1.8 Quicksand,sans-serif;text-align:left;white-space:pre-wrap}
 .personal-card-signoff{margin:10px 0 22px;color:#b58a55;font-size:15px;letter-spacing:.18em}
 .personal-card-again{margin-top:auto;padding:12px 22px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 13px Quicksand,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
 @media(max-width:600px){.personal-card-backdrop{padding:14px}.personal-card{width:min(420px,96vw);padding:7px}.personal-card-inner{min-height:390px;padding:42px 20px 22px}.personal-card-message{min-height:120px;font-size:14px}.personal-card-close{top:12px;right:12px}}
@@ -161,7 +161,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 <body class="intro">
 <script>
 // V20 recipient-specific copy lives here so future editions only need new values.
-window.XMAS_PERSONALIZATION = Object.freeze({ recipientName: "Richard", greeting: "Happy Christmas", endCardMessage: "Hi Richard,\nHappy Christmas!!!\nWishing you a peaceful and joyful Christmas.\nHope Santa brings you something good this year😊\nTake care💖\nVivi" });
+window.XMAS_PERSONALIZATION = Object.freeze({ recipientName: "Richard", greeting: "Happy Christmas", endCardMessage: "Hi Richard,\n\nHappy Christmas!!!\nWishing you a peaceful and joyful Christmas.\nHope Santa brings you something good this year😊\nTake care💖\n\nVivi" });
 </script>
 
 <div class="letter-intro" id="letterIntro">
@@ -296,7 +296,7 @@ const GIFT_DRAW_ORDER=(()=>{
  return ordered;
 })();
 // stockings hang on the front edges of the tiers
-const SOCKS=[[-.95,1,.5,'#bd2938'],[.85,2,.2,'#1b7a43'],[-.8,3,.65,'#efc95e'],[.7,4,.35,'#bd2938'],[-.45,5,.8,'#efc95e']];
+const SOCKS=[[-.95,1,.5,'#bd2938'],[.85,2,.2,'#bd2938'],[-.8,3,.65,'#bd2938'],[.7,4,.35,'#bd2938'],[-.45,5,.8,'#bd2938']];
 // star: particles along a 5-point outline and inside, in screen space
 for(let i=0;i<2200;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.72;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.58?'#fff8e9':R()<.9?'#efc95e':'#f7dfa0',s:inner?.6:.8+R()*.5})}
 for(let i=0;i<110;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#f2d36e',s:.55+R()*.55});
@@ -340,7 +340,7 @@ function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.st
 function progress(now){return started.map((s,i)=>s===null?0:Math.min(1,(now-s)/DUR[i]))}
 let W,H,dpr,bgGradient,foliageCache,foliageReady=false,giftCache,giftsReady=false;
 const desktopCanvasBudget=matchMedia('(pointer:fine) and (min-width: 900px)').matches;
-function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#04150d');bgGradient.addColorStop(.7,'#0b2d1b');bgGradient.addColorStop(1,'#16402a');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
+function size(){dpr=Math.min(desktopCanvasBudget?1:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -979,7 +979,7 @@ function loop(){const now=performance.now();
   window.setTimeout(()=>{
    intro.classList.add('show-letter');
    if(hint)hint.setAttribute('aria-hidden','true');
-  },850);
+  },500);
  });
  enter.addEventListener('click',()=>{
   if(entered)return;entered=true;
